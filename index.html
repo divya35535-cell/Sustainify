@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track eco-friendly habits, log sustainable actions, and see your weekly impact.">
+  <title>EcoTrack — Personal Sustainability Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <nav class="main-nav">
+  <h2>🌿 Sustainify</h2>
+  <div class="nav-links">
+    <a href="#carbon-calculator">Calculator</a>
+    <a href="#eco-challenges">Challenges</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#waste-management">Waste</a>
+    <a href="#water-tracker">Water</a>
+    <a href="#electricity-tracker">Electricity</a>
+    <a href="#green-shopping">Shopping</a>
+    <a href="#ai-assistant">EcoBot</a>
+    <a href="#login-section">Login</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#user-settings">Profile</a>
+  </div>
+</nav> 
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span> EcoTrack</a>
+      <span class="status"><i></i> YOUR PERSONAL WORKSPACE</span>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">DASHBOARD / OVERVIEW</p>
+          <h1>EcoTrack — Personal Sustainability Dashboard</h1>
+          <p class="tagline">Small daily choices. A lighter footprint.</p>
+          <p class="description">Track eco-friendly habits, log sustainable actions, and see your weekly impact.</p>
+          <a class="primary-link" href="#workspace">Explore dashboard <span>↘</span></a>
+        </div>
+        <div class="hero-art" aria-label="Decorative abstract illustration">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="art-label">MAKE<br>IT COUNT<span>✦</span></div>
+        </div>
+      </section>
+      <section class="stats" aria-label="Overview statistics">
+        <div class="stat"><div class="stat-label">CO₂ saved</div><div class="stat-value">2.4 kg</div></div>
+        <div class="stat"><div class="stat-label">Actions</div><div class="stat-value">12</div></div>
+        <div class="stat"><div class="stat-label">Streak</div><div class="stat-value">4 days</div></div>
+      </section>
+      <section class="workspace" id="workspace">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR ACTIVITY</p><h2>Your progress, at a glance</h2></div>
+          <span class="date-pill" id="today"></span>
+
+<section class="calculator" id="carbon-calculator">
+  <h2>🌱 Carbon Footprint Calculator</h2>
+  <p>Calculate your daily environmental impact.
+
+  </p>
+<p id="carbon-result">Your carbon footprint will appear here.
+
+</p>
+
+  <div class="calculator-card">
+    <label>Daily Travel Distance (km)</label>
+    <input type="number" id="distance" placeholder="Enter distance">
+
+    <label>Travel Method</label>
+    <select id="transport">
+      <option value="0.12">Car</option>
+      <option value="0.05">Bike</option>
+      <option value="0.03">Bus</option>
+      <option value="0">Walking</option>
+    </select>
+
+    <label>Daily Electricity Usage (kWh)</label>
+    <input type="number" id="electricity" placeholder="Enter units">
+
+    <button onclick="calculateCarbon()">
+      Calculate My Footprint
+    </button>
+
+    <h3 id="carbon-result">Your result will appear here</h3>
+  </div>
+</section>
+
+        </div>
+        <div class="content-grid">
+          <article class="panel task-panel">
+            <div class="panel-heading"><div><p class="eyebrow">DAILY PLAN</p><h3>Today's checklist</h3></div><span class="count" id="count">0/5</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+            <div id="taskList" class="task-list"><label class="task"><input type="checkbox"><span>Used a reusable bottle</span></label>
+<label class="task"><input type="checkbox"><span>Walked or cycled</span></label>
+<label class="task"><input type="checkbox"><span>Avoided single-use plastic</span></label>
+<label class="task"><input type="checkbox"><span>Switched off unused lights</span></label>
+<label class="task"><input type="checkbox"><span>Carpooled or used public transport</span></label></div>
+            <form id="addForm" class="add-form"><input id="newTask" type="text" maxlength="60" placeholder="Add your own item..." aria-label="New item"><button type="submit" aria-label="Add item">+</button></form>
+          </article>
+          <aside class="panel insight-panel">
+            <p class="eyebrow">LIVE INSIGHT</p><h3>Your progress</h3>
+            <div class="score-wrap"><div class="score-ring" id="scoreRing"><div><strong id="score">0%</strong><small>COMPLETE</small></div></div></div>
+            <p class="insight-text" id="insightText">Start with one small step. Your progress will appear here.</p>
+            <div class="mini-note"><span class="spark">✦</span><span>Daily eco-action checklist · Live impact score and progress ring</span></div>
+          </aside>
+        </div>
+      </section>
+      <footer><span>EcoTrack <b>·</b> Built with HTML, CSS & JavaScript</span><span>Made for your next idea ↗</span></footer>
+    
+<section class="challenges" id="eco-challenges">
+  <h2>🌱 Daily Eco Challenges</h2>
+  <p>Complete activities and earn green points!</p>
+
+  <div class="challenge-card">
+    <h3>💧 Save Water</h3>
+    <p>Save water while brushing your teeth.</p>
+    <button onclick="completeChallenge('water', 10, this)">
+      Complete +10 Points
+    </button>
+  </div>
+
+  <div class="challenge-card">
+    <h3>🌳 Plant Green</h3>
+    <p>Plant a tree or take care of a plant.</p>
+    <button onclick="completeChallenge('plant', 20, this)">
+      Complete +20 Points
+    </button>
+  </div>
+
+  <div class="challenge-card">
+    <h3>♻️ Avoid Plastic</h3>
+    <p>Use a reusable bag instead of plastic.</p>
+    <button onclick="completeChallenge('plastic', 15, this)">
+      Complete +15 Points
+    </button>
+  </div>
+
+  <div class="challenge-card">
+    <h3>🚶 Go Green</h3>
+    <p>Walk instead of using a vehicle.</p>
+    <button onclick="completeChallenge('walk', 10, this)">
+      Complete +10 Points
+    </button>
+  </div>
+
+  <h3 id="eco-points">Total Points: 0</h3>
+</section>
+
+<section class="analytics" id="analytics">
+  <h2>📊 Sustainability Analytics</h2>
+  <p>Track your environmental progress.</p>
+
+  <div class="analytics-grid">
+    <div class="analytics-card">
+      <h3>Total Eco Points</h3>
+      <h2 id="analytics-points">0</h2>
+    </div>
+
+    <div class="analytics-card">
+      <h3>Challenges Completed</h3>
+      <h2 id="analytics-challenges">0</h2>
+    </div>
+
+    <div class="analytics-card">
+      <h3>Today's CO₂ Footprint</h3>
+      <h2 id="analytics-carbon">0 kg</h2>
+    </div>
+  </div>
+
+  <div class="analytics-card weekly-card">
+    <h3>Weekly Carbon Footprint</h3>
+    <div id="weekly-chart"></div>
+  </div>
+
+  <button onclick="updateAnalytics()">
+    Refresh Analytics
+  </button>
+</section>
+
+<section class="waste-section" id="waste-management">
+  <h2>♻️ Smart Waste Management</h2>
+  <p>Track your waste and learn how to dispose of it responsibly.</p>
+
+  <div class="waste-card">
+    <label>Choose Waste Category</label>
+
+    <select id="waste-type">
+      <option value="Wet">Wet Waste</option>
+      <option value="Dry">Dry Waste</option>
+      <option value="Plastic">Plastic Waste</option>
+      <option value="E-Waste">Electronic Waste</option>
+    </select>
+
+    <label>Waste Quantity (kg)</label>
+    <input type="number" id="waste-quantity" min="0.01" step="0.01" placeholder="Enter quantity">
+
+    <button onclick="addWaste()">Add Waste</button>
+
+    <h3 id="waste-total">Total Waste: 0 kg</h3>
+    <h3>Waste Records</h3>
+    <ul id="waste-records"></ul>
+
+    <h3>♻️ Recycling Tip</h3>
+    <p id="waste-tip">Choose a category to see recycling tips.</p>
+  </div>
+</section>
+
+<section class="water-section" id="water-tracker">
+  <h2>💧 Water Consumption Tracker</h2>
+  <p>Monitor your daily water usage and save water.</p>
+
+  <div class="water-card">
+    <label>Water Used (Litres)</label>
+    <input type="number" id="water-usage"
+      min="0.01" step="0.01" placeholder="Enter litres">
+
+    <button onclick="addWaterUsage()">Add Usage</button>
+
+    <h3 id="water-total">Today's Usage: 0 L</h3>
+
+    <h3>Daily Water Goal: 150 L</h3>
+
+    <div class="water-progress">
+      <div id="water-progress-fill"></div>
+    </div>
+
+    <p id="water-status">Start tracking your water usage!</p>
+
+    <h3>💚 Water Saving Tips</h3>
+    <ul>
+      <li>Turn off taps while brushing.</li>
+      <li>Fix leaking taps.</li>
+      <li>Use a bucket instead of a long shower.</li>
+      <li>Reuse water for plants where appropriate.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="electricity-section" id="electricity-tracker">
+  <h2>⚡ Electricity Consumption Tracker</h2>
+  <p>Monitor your electricity usage and estimated environmental impact.</p>
+
+  <div class="electricity-card">
+    <label>Daily Electricity Usage (kWh)</label>
+    <input type="number" id="electricity-usage"
+      min="0.01" step="0.01" placeholder="Enter units">
+
+    <button onclick="addElectricityUsage()">Add Usage</button>
+
+    <h3 id="electricity-total">Today's Usage: 0 kWh</h3>
+    <h3 id="electricity-bill">Estimated Bill: ₹0</h3>
+    <h3 id="electricity-carbon">Estimated CO₂: 0 kg</h3>
+
+    <h3>Monthly Consumption</h3>
+    <p id="monthly-electricity">0 kWh</p>
+
+    <h3>💚 Electricity Saving Tips</h3>
+    <ul>
+      <li>Switch off unused lights and fans.</li>
+      <li>Use LED bulbs.</li>
+      <li>Unplug unused chargers.</li>
+      <li>Choose energy-efficient appliances.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="shopping-section" id="green-shopping">
+  <h2>🛍️ Green Shopping</h2>
+  <p>Choose sustainable products for a greener lifestyle.</p>
+
+  <div class="shopping-grid">
+
+    <div class="product-card">
+      <h3>🌿 Bamboo Toothbrush</h3>
+      <p>Eco-friendly alternative to plastic toothbrushes.</p>
+      <h4>₹99</h4>
+      <button onclick="addWishlist('Bamboo Toothbrush')">
+        Add to Wishlist
+      </button>
+    </div>
+
+    <div class="product-card">
+      <h3>🛍️ Reusable Shopping Bag</h3>
+      <p>Reduce single-use plastic bags.</p>
+      <h4>₹149</h4>
+      <button onclick="addWishlist('Reusable Shopping Bag')">
+        Add to Wishlist
+      </button>
+    </div>
+
+    <div class="product-card">
+      <h3>💧 Reusable Water Bottle</h3>
+      <p>Carry your own bottle instead of buying plastic bottles.</p>
+      <h4>₹299</h4>
+      <button onclick="addWishlist('Reusable Water Bottle')">
+        Add to Wishlist
+      </button>
+    </div>
+
+    <div class="product-card">
+      <h3>🌱 Steel Lunch Box</h3>
+      <p>A reusable alternative to disposable containers.</p>
+      <h4>₹399</h4>
+      <button onclick="addWishlist('Steel Lunch Box')">
+        Add to Wishlist
+      </button>
+    </div>
+
+  </div>
+
+  <div class="wishlist-card">
+    <h3>❤️ My Wishlist</h3>
+    <ul id="wishlist-items"></ul>
+  </div>
+
+  <div class="shopping-tips">
+    <h3>💚 Green Shopping Tips</h3>
+    <p>• Choose reusable products.</p>
+    <p>• Avoid excessive packaging.</p>
+    <p>• Prefer durable products.</p>
+    <p>• Buy only what you need.</p>
+  </div>
+</section>
+
+<section class="ai-section" id="ai-assistant">
+  <h2>🤖 AI Eco Assistant</h2>
+  <p>Your personal assistant for a greener lifestyle.</p>
+
+  <div class="chat-container">
+    <div class="chat-header">
+      🌱 EcoBot
+      <span>Online</span>
+    </div>
+
+    <div id="chat-messages" class="chat-messages">
+      <div class="bot-message">
+        Hello! I'm EcoBot. Ask me anything about sustainability!
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <input
+        type="text"
+        id="chat-input"
+        placeholder="Ask me something..."
+        onkeydown="if(event.key==='Enter') sendEcoMessage()"
+      >
+
+      <button onclick="sendEcoMessage()">Send</button>
+    </div>
+
+    <div class="chat-suggestions">
+      <button onclick="askEco('How can I save water?')">Save Water</button>
+      <button onclick="askEco('How can I reduce plastic?')">Reduce Plastic</button>
+      <button onclick="askEco('How can I save electricity?')">Save Electricity</button>
+    </div>
+  </div>
+</section>
+<section id="login-section" class="login-section">
+  <h2>🔐 Login / Sign Up</h2>
+  <div class="login-card">
+    <input type="text" id="username" placeholder="Enter your name">
+    <input type="email" id="email" placeholder="Enter your email">
+    <input type="password" id="password" placeholder="Enter password">
+
+    <button onclick="signup()">Sign Up</button>
+    <button onclick="login()">Login</button>
+
+    <p id="login-message"></p>
+    <div id="user-profile"></div>
+    <button onclick="logout()">Logout</button>
+  </div>
+</section>
+<section id="leaderboard" class="leaderboard-section">
+  <h2>🏆 Leaderboard & Rewards</h2>
+
+  <div class="leaderboard-card">
+    <h3>🌟 Your Eco Performance</h3>
+    <p>Name: <span id="leader-name">Guest</span></p>
+    <p>Total Points: <span id="leader-points">0</span> 🌱</p>
+    <p>Your Rank: <span id="leader-rank">-</span></p>
+  </div>
+
+  <div class="leaderboard-card">
+    <h3>🥇 Top Eco Champions</h3>
+    <div id="leaderboard-list"></div>
+  </div>
+
+  <div class="leaderboard-card">
+    <h3>🎁 Unlock Your Rewards</h3>
+    <div id="rewards-list"></div>
+  </div>
+
+  <button onclick="updateLeaderboard()">Refresh Leaderboard</button>
+</section>
+<section id="user-settings" class="settings-section">
+  <h2>👤 My Profile & Settings</h2>
+
+  <div class="settings-card">
+    <h3>My Profile</h3>
+
+    <input type="text" id="profile-name" placeholder="Your name">
+    <input type="email" id="profile-email" placeholder="Your email">
+
+    <button onclick="saveProfile()">Save Profile</button>
+
+    <p id="profile-message"></p>
+
+    <h3>🌱 My EcoPoints</h3>
+    <p id="profile-points">0 Points</p>
+
+    <h3>🎨 Website Theme</h3>
+    <select id="theme-choice" onchange="changeTheme()">
+      <option value="green">Forest Green</option>
+      <option value="light">Light Theme</option>
+      <option value="dark">Dark Theme</option>
+    </select>
+  </div>
+</section>
+<section id="final-tools" class="final-tools">
+  <h2>📊 EcoTrack Tools</h2>
+
+  <div class="final-card">
+    <h3>Download Your Activity Report</h3>
+    <p>Save your EcoTrack progress as a text report.</p>
+    <button onclick="downloadEcoReport()">Download Report</button>
+  </div>
+
+  <div class="final-card">
+    <h3>Reset Website Data</h3>
+    <p>Clear your saved EcoTrack demo progress.</p>
+    <button onclick="resetEcoData()">Reset My Data</button>
+  </div>
+</section>
+
+<button id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  ↑
+</button>
+</main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
